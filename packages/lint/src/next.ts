@@ -218,6 +218,20 @@ function getConfigExport(
   if (parser.isExportAssignment(statement) && !statement.isExportEquals) {
     return statement.expression;
   }
+  if (
+    parser.isExportDeclaration(statement) &&
+    !statement.isTypeOnly &&
+    !statement.moduleSpecifier &&
+    statement.exportClause &&
+    parser.isNamedExports(statement.exportClause)
+  ) {
+    const defaultExport = statement.exportClause.elements.find(
+      (element) => !element.isTypeOnly && element.name.text === 'default',
+    );
+    const localName = defaultExport?.propertyName;
+    return localName && parser.isIdentifier(localName) ? localName : undefined;
+  }
+
   if (!parser.isExpressionStatement(statement)) return;
 
   const expression = statement.expression;
