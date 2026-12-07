@@ -1,10 +1,26 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { defineConfig, type OxlintConfig } from 'oxlint';
+import type ts from 'typescript';
 import { extendConfig } from './config.js';
 import { type ReactOptions, reactConfig } from './react.js';
 
 type NextOptions = ReactOptions & {
+  /**
+   * When omitted, checks the working directory for `next.config.ts`,
+   * `next.config.js`, `next.config.mjs`, then `next.config.mts` if Node.js native
+   * TypeScript is enabled. Auto-detection only enables this option when the
+   * exported config object has a top-level `reactCompiler: true`.
+   *
+   * Set this option explicitly to override detection, for computed or wrapped
+   * configs, or when TypeScript is unavailable.
+   *
+   * @see {@link ReactOptions.reactCompiler}
+   */
+  reactCompiler?: NonNullable<ReactOptions['reactCompiler']>;
+
   /**
    * Sets the parent directory of UI components to ignore them in react-refresh.
    * This allows multiple exports from the same file, which is common when using libraries like class-variance-authority.
@@ -16,12 +32,24 @@ type NextOptions = ReactOptions & {
   uiPath: string | null;
 };
 
+const require = createRequire(import.meta.url);
+
+const NEXT_CONFIG_FILES = [
+  'next.config.ts',
+  'next.config.js',
+  'next.config.mjs',
+  ...(process.features.typescript ? ['next.config.mts'] : []),
+];
+
 const DEFAULT_OPTIONS: NextOptions = { uiPath: 'src/components/ui/' };
 
 function nextConfig(options?: Partial<NextOptions>) {
   const opts = { ...DEFAULT_OPTIONS, ...options };
 
-  const react = reactConfig(options);
+  const react = reactConfig({
+    ...options,
+    reactCompiler: options?.reactCompiler ?? hasReactCompilerEnabled(),
+  });
 
   return extendConfig(react, {
     plugins: ['nextjs'],
@@ -91,6 +119,136 @@ function nextConfig(options?: Partial<NextOptions>) {
           },
     ],
   });
+}
+
+function hasReactCompilerEnabled() {
+  const configPath = NEXT_CONFIG_FILES.find((file) => existsSync(file));
+  if (!configPath) {
+    return false;
+  }
+
+  const parser = loadTypeScript();
+  if (!parser) {
+    return false;
+  }
+
+  const source = parser.createSourceFile(
+    configPath,
+    readFileSync(configPath, 'utf8'),
+    parser.ScriptTarget.Latest,
+  );
+  const exported = source.statements
+    .map((statement) => getConfigExport(parser, statement))
+    .findLast(Boolean);
+  if (!exported) {
+    return false;
+  }
+
+  let config = unwrapExpression(parser, exported);
+  if (parser.isIdentifier(config)) {
+    const name = config.text;
+    const declaration = source.statements
+      .filter(parser.isVariableStatement)
+      .flatMap((statement) => statement.declarationList.declarations)
+      .find(
+        (entry) => parser.isIdentifier(entry.name) && entry.name.text === name,
+      );
+    if (!declaration?.initializer) {
+      return false;
+    }
+    config = unwrapExpression(parser, declaration.initializer);
+  }
+
+  if (!parser.isObjectLiteralExpression(config)) {
+    return false;
+  }
+
+  // Later properties take precedence, including spreads and unknown computed keys.
+  for (const property of config.properties.toReversed()) {
+    if (parser.isSpreadAssignment(property)) {
+      return false;
+    }
+
+    const name = parser.isComputedPropertyName(property.name)
+      ? unwrapExpression(parser, property.name.expression)
+      : property.name;
+    if (
+      parser.isComputedPropertyName(property.name) &&
+      !parser.isStringLiteral(name) &&
+      !parser.isNumericLiteral(name)
+    ) {
+      return false;
+    }
+    if (
+      (parser.isIdentifier(name) || parser.isStringLiteral(name)) &&
+      name.text === 'reactCompiler'
+    ) {
+      return (
+        parser.isPropertyAssignment(property) &&
+        unwrapExpression(parser, property.initializer).kind ===
+          parser.SyntaxKind.TrueKeyword
+      );
+    }
+  }
+
+  return false;
+}
+
+function loadTypeScript(): typeof ts | undefined {
+  try {
+    return require('typescript');
+  } catch (error) {
+    if (
+      error instanceof Error &&
+      'code' in error &&
+      error.code === 'MODULE_NOT_FOUND'
+    ) {
+      return undefined;
+    }
+    throw error;
+  }
+}
+
+function getConfigExport(
+  parser: typeof ts,
+  statement: ts.Statement,
+): ts.Expression | undefined {
+  if (parser.isExportAssignment(statement) && !statement.isExportEquals) {
+    return statement.expression;
+  }
+  if (!parser.isExpressionStatement(statement)) return;
+
+  const expression = statement.expression;
+  if (
+    !parser.isBinaryExpression(expression) ||
+    expression.operatorToken.kind !== parser.SyntaxKind.EqualsToken
+  ) {
+    return;
+  }
+
+  const target = expression.left;
+  if (
+    parser.isPropertyAccessExpression(target) &&
+    parser.isIdentifier(target.expression) &&
+    target.expression.text === 'module' &&
+    target.name.text === 'exports'
+  ) {
+    return expression.right;
+  }
+}
+
+function unwrapExpression(
+  parser: typeof ts,
+  expression: ts.Expression,
+): ts.Expression {
+  while (
+    parser.isParenthesizedExpression(expression) ||
+    parser.isSatisfiesExpression(expression) ||
+    parser.isAsExpression(expression)
+  ) {
+    expression = expression.expression;
+  }
+  return expression;
 }
 
 export { type OxlintConfig, defineConfig, nextConfig };
