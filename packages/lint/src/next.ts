@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
@@ -122,7 +122,9 @@ function nextConfig(options?: Partial<NextOptions>) {
 }
 
 function hasReactCompilerEnabled() {
-  const configPath = NEXT_CONFIG_FILES.find((file) => existsSync(file));
+  const configPath = NEXT_CONFIG_FILES.find((file) =>
+    statSync(file, { throwIfNoEntry: false })?.isFile(),
+  );
   if (!configPath) {
     return false;
   }
