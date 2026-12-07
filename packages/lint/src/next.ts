@@ -9,8 +9,8 @@ import { type ReactOptions, reactConfig } from './react.js';
 
 type NextOptions = ReactOptions & {
   /**
-   * When omitted, checks the working directory for `next.config.ts`,
-   * `next.config.js`, `next.config.mjs`, then `next.config.mts` if Node.js native
+   * When omitted, checks the working directory for `next.config.js`,
+   * `next.config.mjs`, `next.config.ts`, then `next.config.mts` if Node.js native
    * TypeScript is enabled. Auto-detection only enables this option when the
    * exported config object has a top-level `reactCompiler: true`.
    *
@@ -35,9 +35,9 @@ type NextOptions = ReactOptions & {
 const require = createRequire(import.meta.url);
 
 const NEXT_CONFIG_FILES = [
-  'next.config.ts',
   'next.config.js',
   'next.config.mjs',
+  'next.config.ts',
   ...(process.features.typescript ? ['next.config.mts'] : []),
 ];
 
