@@ -2,12 +2,16 @@ import { defineConfig, type OxlintConfig } from 'oxlint';
 import { baseConfig } from './base.js';
 import { extendConfig } from './config.js';
 
-export type ReactOptions = {};
-
-// const DEFAULT_OPTIONS: ReactOptions = {};
+export type ReactOptions = {
+  /**
+   * - `true` disables `react-perf` warnings for JSX, arrays, functions, and objects created in props.
+   * - `false` (default) keeps those warnings enabled.
+   */
+  reactCompiler?: boolean;
+};
 
 function reactConfig(options?: Partial<ReactOptions>) {
-  // const opts = { ...DEFAULT_OPTIONS, ...options };
+  const propAllocationSeverity = options?.reactCompiler ? 'off' : 'warn';
 
   const base = baseConfig(options);
 
@@ -28,10 +32,10 @@ function reactConfig(options?: Partial<ReactOptions>) {
       WorkletGlobalScope: 'readonly',
     },
     rules: {
-      'react-perf/jsx-no-jsx-as-prop': 'warn',
-      'react-perf/jsx-no-new-array-as-prop': 'warn',
-      'react-perf/jsx-no-new-function-as-prop': 'warn',
-      'react-perf/jsx-no-new-object-as-prop': 'warn',
+      'react-perf/jsx-no-jsx-as-prop': propAllocationSeverity,
+      'react-perf/jsx-no-new-array-as-prop': propAllocationSeverity,
+      'react-perf/jsx-no-new-function-as-prop': propAllocationSeverity,
+      'react-perf/jsx-no-new-object-as-prop': propAllocationSeverity,
 
       'react/rules-of-hooks': 'error',
       'react/exhaustive-deps': 'warn',
