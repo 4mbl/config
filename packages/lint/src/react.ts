@@ -13,6 +13,8 @@ export default defineConfig([
   tseslint.configs.recommended,
 
   reactHooks.configs.flat.recommended,
+  // React Hooks 7.1 dropped this rule from its recommended preset. Keep it enabled for v0.
+  { rules: { 'react-hooks/component-hook-factories': 'error' } },
   reactRefresh.configs.recommended,
 
   globalIgnores(['dist']),

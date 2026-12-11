@@ -3,16 +3,13 @@ import js from '@eslint/js';
 import nextVitals from 'eslint-config-next/core-web-vitals';
 import nextTs from 'eslint-config-next/typescript';
 import prettier from 'eslint-config-prettier/flat';
-import * as reactCompiler from 'eslint-plugin-react-compiler';
 import reactHooks from 'eslint-plugin-react-hooks';
 import { type Config, defineConfig, globalIgnores } from 'eslint/config';
-import tseslint from 'typescript-eslint';
 
 export { type Config, defineConfig };
 
 export default defineConfig([
   js.configs.recommended,
-  ...tseslint.configs.recommended,
   {
     languageOptions: {
       parserOptions: {
@@ -20,13 +17,20 @@ export default defineConfig([
       },
     },
   },
-  ...nextVitals,
+  // The standalone Hooks preset registers the plugin for every linted file.
+  ...nextVitals.map((config) => {
+    if (!config.plugins?.['react-hooks']) return config;
+    const plugins = { ...config.plugins };
+    delete plugins['react-hooks'];
+    return { ...config, plugins };
+  }),
   ...nextTs,
   reactHooks.configs.flat.recommended,
-  reactCompiler.configs.recommended,
   {
     rules: {
-      'react-compiler/react-compiler': 'error',
+      // Keep the v0 rule set when upstream recommendations change.
+      '@next/next/no-location-assign-relative-destination': 'off',
+      'react-hooks/component-hook-factories': 'error',
     },
   },
   prettier,
