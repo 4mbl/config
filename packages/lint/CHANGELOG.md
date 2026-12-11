@@ -1,5 +1,13 @@
 # @4mbl/lint
 
+## 0.18.0
+
+### Minor Changes
+
+- f641ba6: Updated dependencies to address security advisories.
+
+  Existing lint rules stay enabled at their previous severities, with one rule ID change in the Next.js preset. React Compiler diagnostics previously reported under `react-compiler/react-compiler` now use `react-hooks/*` rule IDs.
+
 ## 0.17.0
 
 ### Minor Changes
