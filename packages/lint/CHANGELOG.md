@@ -1,5 +1,11 @@
 # @4mbl/lint
 
+## 1.0.0-beta.41
+
+### Minor Changes
+
+- 1db764c: Upgrade dependencies
+
 ## 1.0.0-beta.40
 
 ### Minor Changes
