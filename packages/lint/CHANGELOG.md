@@ -1,5 +1,11 @@
 # @4mbl/lint
 
+## 1.0.0-beta.42
+
+### Patch Changes
+
+- e57f990: Support TypeScript 7.1 in the Next.js lint preset.
+
 ## 1.0.0-beta.41
 
 ### Minor Changes
