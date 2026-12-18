@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import process from 'node:process';
 import { defineConfig, type OxlintConfig } from 'oxlint';
-import type ts from 'typescript';
+import type ts from '@typescript/typescript6';
 import { extendConfig } from './config.js';
 import { type ReactOptions, reactConfig } from './react.js';
 
@@ -198,7 +198,11 @@ function hasReactCompilerEnabled() {
 
 function loadTypeScript(): typeof ts | undefined {
   try {
-    return require('typescript');
+    const parser = require('typescript') as Partial<typeof ts>;
+    if (typeof parser.createSourceFile === 'function') {
+      return parser as typeof ts;
+    }
+    return require('@typescript/typescript6') as typeof ts;
   } catch (error) {
     if (
       error instanceof Error &&

@@ -34,11 +34,12 @@
     "build": "tsc"
   },
   "dependencies": {
+    "@typescript/typescript6": "6.0.2",
     "oxlint": "1.97.x",
     "oxlint-tsgolint": "7.0.x"
   },
   "peerDependencies": {
-    "typescript": "^6.0.0"
+    "typescript": "^6.0.0 || ^7.1.0"
   },
   "peerDependenciesMeta": {
     "typescript": {
@@ -48,6 +49,6 @@
   "devDependencies": {
     "@4mbl/tsconfig": "workspace:*",
     "@types/node": "^24.19.4",
-    "typescript": "^6.0.2"
+    "typescript": "^7.1.2"
   }
 }
