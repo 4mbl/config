@@ -9,6 +9,7 @@
   "exports": {
     "./browser": "./dist/browser.json",
     "./bun": "./dist/bun.json",
+    "./cloudflare": "./dist/cloudflare.json",
     "./next": "./dist/next.json",
     "./node-ts": "./dist/node-ts.json",
     "./node": "./dist/node.json",
