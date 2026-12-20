@@ -11,6 +11,7 @@
   - [Browser (tsconfig)](#browser-tsconfig)
   - [Next (tsconfig)](#next-tsconfig)
   - [Vite React (app | node)](#vite-react-app--node)
+  - [Astro](#astro-tsconfig)
 - [Versioning](#versioning)
 
 ---
@@ -118,6 +119,30 @@ Vite uses seperate `tsconfig` files for the application and the node environment
   "extends": "@4mbl/tsconfig/vite-react/node",
 }
 ```
+
+### Astro (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/dist/astro.json)</kbd>)
+
+Extends the base template with Astro's bundler settings and JSX preservation. With TypeScript 7.1 or later, the content mapper checks `.astro` components directly.
+
+With Astro installed, install TypeScript 7.1 or later and the content mapper in your project:
+
+```shell
+npm install -D typescript@^7.1.0 @astrojs/ts-content-mapper
+```
+
+```jsonc
+{
+  "extends": "@4mbl/tsconfig/astro",
+}
+```
+
+Generate Astro's types before typechecking. The `--runExternalCode` flag explicitly authorizes TypeScript to execute the content mapper.
+
+```shell
+astro sync && tsc --noEmit --runExternalCode
+```
+
+For projects that also use JSX frameworks, configure `jsx` and `jsxImportSource` as required by the framework.
 
 ## Versioning
 
