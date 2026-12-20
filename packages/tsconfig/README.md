@@ -11,6 +11,7 @@
   - [Browser (tsconfig)](#browser-tsconfig)
   - [Next (tsconfig)](#next-tsconfig)
   - [Vite React (app | node)](#vite-react-app--node)
+  - [Cloudflare Workers](#cloudflare-workers-tsconfig)
 - [Versioning](#versioning)
 
 ---
@@ -118,6 +119,24 @@ Vite uses seperate `tsconfig` files for the application and the node environment
   "extends": "@4mbl/tsconfig/vite-react/node",
 }
 ```
+
+### Cloudflare Workers (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/dist/cloudflare.json)</kbd>)
+
+Extends the base template for Workers bundled by Wrangler. It uses ES module syntax, bundler resolution and the generated Worker runtime types. Wrangler handles emission.
+
+```jsonc
+{
+  "extends": "@4mbl/tsconfig/cloudflare",
+}
+```
+
+Generate `worker-configuration.d.ts` before typechecking:
+
+```shell
+wrangler types && tsc --noEmit
+```
+
+The preset includes `worker-configuration.d.ts` from the project root. If you override `include`, include the generated declaration file in your project. For Workers using `nodejs_compat`, install `@types/node` and set `types` to `["node"]`. Libraries using `@cloudflare/workers-types` can set `types` to `["@cloudflare/workers-types"]` instead of generating Worker types.
 
 ## Versioning
 
