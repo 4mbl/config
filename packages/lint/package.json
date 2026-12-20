@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "@4mbl/tsconfig": "workspace:*",
-    "@types/node": "^24.19.4",
+    "@types/node": "^24.19.5",
     "typescript": "^7.1.2"
   }
 }
