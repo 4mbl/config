@@ -35,8 +35,8 @@
   },
   "dependencies": {
     "@typescript/typescript6": "6.0.2",
-    "oxlint": "1.97.x",
-    "oxlint-tsgolint": "7.0.x"
+    "oxlint": "1.99.x",
+    "oxlint-tsgolint": "7.1.x"
   },
   "peerDependencies": {
     "typescript": "^6.0.0 || ^7.1.0"
