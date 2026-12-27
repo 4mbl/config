@@ -119,7 +119,7 @@ publicHoistPattern:
 The following presets are currently available:
 
 - **Base** – Environment-agnostic linting rules.
-- **Astro** – Linting for Astro frontmatter, embedded scripts, and JavaScript/TypeScript source.
+- **Astro** – Additional linting rules for Astro.
 - **Next** – Additional linting rules for Next.js.
 - **Node** – Additional linting rules for Node.js.
 - **React** – Additional linting rules for React.
