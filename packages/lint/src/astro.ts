@@ -28,7 +28,6 @@ function astroConfig(options?: Partial<AstroOptions>) {
       {
         files: ['**/env.d.ts'],
         rules: {
-          'import/unambiguous': 'off',
           'typescript/triple-slash-reference': 'off',
         },
       },
