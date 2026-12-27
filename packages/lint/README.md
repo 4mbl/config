@@ -116,13 +116,13 @@ publicHoistPattern:
 
 ## Available presets
 
-The following presets are currently available:
+Choose a lint preset for your environment:
 
-- **Base** – Environment-agnostic linting rules.
-- **Astro** – Additional linting rules for Astro.
-- **Next** – Additional linting rules for Next.js.
-- **Node** – Additional linting rules for Node.js.
-- **React** – Additional linting rules for React.
+- **Base** – Environment-agnostic rules.
+- **Astro**
+- **Next**
+- **Node**
+- **React**
 
 ## Versioning
 
