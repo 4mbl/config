@@ -23,8 +23,6 @@ function astroConfig(options?: Partial<AstroOptions>) {
           'eslint/no-implicit-globals': 'off',
           'import/unambiguous': 'off',
           'unicorn/prefer-module': 'off', // Astro frontmatter allows early returns
-          // Astro components and file-based routes can use different naming conventions.
-          'unicorn/filename-case': 'off',
         },
       },
       {
