@@ -1,5 +1,15 @@
 # @4mbl/lint
 
+## 1.0.0-beta.43
+
+### Minor Changes
+
+- 3b4088b: Add the Astro lint preset for frontmatter, embedded scripts, and JavaScript/TypeScript source.
+
+### Patch Changes
+
+- c8b28ab: Allow ambient declaration files without explicit imports or exports.
+
 ## 1.0.0-beta.42
 
 ### Patch Changes
