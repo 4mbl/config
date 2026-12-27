@@ -191,6 +191,14 @@ function baseConfig(_options?: Partial<BaseOptions>) {
       'oxc/no-rest-spread-properties': 'off',
       'oxc/no-async-await': 'off',
     },
+    overrides: [
+      {
+        files: ['**/*.d.ts'],
+        rules: {
+          'import/unambiguous': 'off', // declaration files can intentionally declare ambient types
+        },
+      },
+    ],
   });
 }
 
