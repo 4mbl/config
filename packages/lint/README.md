@@ -120,7 +120,6 @@ The following presets are currently available:
 
 - **Base** – Environment-agnostic linting rules.
 - **Astro** – Linting for Astro frontmatter, embedded scripts, and JavaScript/TypeScript source.
-  - Oxlint currently checks the JavaScript and TypeScript portions of `.astro` files. For typechecking Astro markup and component expressions, use TypeScript 7.1 with the Astro content mapper separately.
 - **Next** – Additional linting rules for Next.js.
 - **Node** – Additional linting rules for Node.js.
 - **React** – Additional linting rules for React.
