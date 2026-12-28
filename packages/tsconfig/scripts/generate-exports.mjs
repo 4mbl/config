@@ -22,7 +22,6 @@ pkg.exports = {};
 
 for await (const relPath of walk(distConfigDir)) {
   if (!relPath.endsWith('.json')) continue;
-  if (relPath === 'base.json') continue;
 
   const name = relPath.replace(/\.json$/, '');
   const exportPath = `./${name.replace(/\\/g, '/')}`;

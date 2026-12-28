@@ -46,9 +46,9 @@ Create a `tsconfig.json` file in the root of your project and extend the desired
 
 These are the currently available `tsconfig` templates.
 
-### Base (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/base.json)</kbd>)
+### Base (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/dist/base.json)</kbd>)
 
-This is the base `tsconfig` file that is used by the other templates. It contains common configuration for TypeScript with minimal environment specific configuration.
+This is the base `tsconfig` file that is used by the other templates. It contains common configuration for TypeScript with minimal environment-specific configuration. Extend `@4mbl/tsconfig/base` when defining a custom environment.
 
 ### Node (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/node.json)</kbd>)
 

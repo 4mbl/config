@@ -7,6 +7,7 @@
   "license": "MIT",
   "homepage": "https://github.com/4mbl/config/tree/main/packages/tsconfig#readme",
   "exports": {
+    "./base": "./dist/base.json",
     "./browser": "./dist/browser.json",
     "./bun": "./dist/bun.json",
     "./next": "./dist/next.json",
