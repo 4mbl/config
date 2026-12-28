@@ -123,7 +123,7 @@ Vite uses seperate `tsconfig` files for the application and the node environment
 
 ### Astro (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/dist/astro.json)</kbd>)
 
-Extends the base preset with Astro's bundler settings and JSX preservation. With TypeScript 7.1 or later, the content mapper checks `.astro` components directly.
+Extends the base template with Astro's bundler settings and JSX preservation. With TypeScript 7.1 or later, the content mapper checks `.astro` components directly.
 
 With Astro installed, install TypeScript 7.1 or later and the content mapper in your project:
 
@@ -147,7 +147,7 @@ For projects that also use JSX frameworks, configure `jsx` and `jsxImportSource`
 
 ### Cloudflare Workers (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/dist/cloudflare.json)</kbd>)
 
-Extends the base preset for Workers bundled by Wrangler. It uses ES module syntax, bundler resolution and the generated Worker runtime types. Wrangler handles emission.
+Extends the base template for Workers bundled by Wrangler. It uses ES module syntax, bundler resolution and the generated Worker runtime types. Wrangler handles emission.
 
 ```jsonc
 {
