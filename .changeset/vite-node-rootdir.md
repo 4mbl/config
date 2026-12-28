@@ -1,5 +1,5 @@
 ---
-'@4mbl/tsconfig': patch
+'@4mbl/tsconfig': minor
 ---
 
-Set the Vite React Node template's root directory to the project root.
+[vite-react/node] Set `rootDir` to the project root
