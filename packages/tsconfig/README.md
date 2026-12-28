@@ -121,6 +121,8 @@ Vite uses seperate `tsconfig` files for the application and the node environment
 
 ## Versioning
 
+Release numbers use the `major.minor.patch` format.
+
 - **Major** — Breaking changes to the base template.
 - **Minor** — New templates or breaking changes to individual templates other than the base.
 - **Patch** — Small fixes to any template. These releases are expected to have no downstream impact except where a fix makes a compiler check behave as originally intended.
