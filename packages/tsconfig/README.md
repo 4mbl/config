@@ -12,6 +12,7 @@
   - [Next (tsconfig)](#next-tsconfig)
   - [Vite React (app | node)](#vite-react-app--node)
   - [Astro](#astro-tsconfig)
+  - [Cloudflare Workers](#cloudflare-workers-tsconfig)
 - [Versioning](#versioning)
 
 ---
@@ -143,6 +144,24 @@ astro sync && tsc --noEmit --runExternalCode
 ```
 
 For projects that also use JSX frameworks, configure `jsx` and `jsxImportSource` as required by the framework.
+
+### Cloudflare Workers (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/dist/cloudflare.json)</kbd>)
+
+Extends the base template for Cloudflare Workers projects using Wrangler.
+
+```jsonc
+{
+  "extends": "@4mbl/tsconfig/cloudflare",
+}
+```
+
+Generate `worker-configuration.d.ts` before typechecking:
+
+```shell
+wrangler types && tsc --noEmit
+```
+
+The preset includes `worker-configuration.d.ts` from the project root. If you override `include`, include the generated declaration file in your project. For Workers using `nodejs_compat`, install `@types/node` and set `types` to `["node"]`. Libraries using `@cloudflare/workers-types` can set `types` to `["@cloudflare/workers-types"]` instead of generating Worker types.
 
 ## Versioning
 
