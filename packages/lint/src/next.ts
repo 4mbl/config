@@ -104,6 +104,13 @@ function nextConfig(options?: Partial<NextOptions>) {
     },
     ignorePatterns: ['.next/**', 'out/**', 'build/**', 'next-env.d.ts'],
     overrides: [
+      {
+        // App Router route handlers use Node.js by default.
+        files: ['app/**/route.{js,ts}', 'src/app/**/route.{js,ts}'],
+        rules: {
+          'import/no-nodejs-modules': 'off',
+        },
+      },
       opts.uiPath === null
         ? { files: [], rules: {} }
         : {
