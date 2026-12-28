@@ -147,7 +147,7 @@ For projects that also use JSX frameworks, configure `jsx` and `jsxImportSource`
 
 ### Cloudflare Workers (<kbd>[tsconfig](https://unpkg.com/@4mbl/tsconfig@latest/dist/cloudflare.json)</kbd>)
 
-Extends the base template for Workers bundled by Wrangler. It uses ES module syntax, bundler resolution and the generated Worker runtime types. Wrangler handles emission.
+Extends the base template for Cloudflare Workers projects using Wrangler.
 
 ```jsonc
 {
