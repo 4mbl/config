@@ -1,5 +1,14 @@
 # @4mbl/tsconfig Changelog
 
+## 5.0.0-beta.4
+
+### Minor Changes
+
+- b489b13: [astro] Add Astro preset with content mapping
+- c9724fd: [cloudflare] Add Cloudflare Workers preset
+- ae83b90: [base] Expose the preset as `@4mbl/tsconfig/base`
+- 0e79aa2: [vite-react/node] Set `rootDir` to the project root
+
 ## 5.0.0-beta.3
 
 ### Major Changes

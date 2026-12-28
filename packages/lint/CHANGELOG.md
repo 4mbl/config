@@ -1,5 +1,11 @@
 # @4mbl/lint
 
+## 1.0.0-beta.44
+
+### Patch Changes
+
+- 7fef5ea: [next] Allow Node.js built-in imports in App Router route handlers.
+
 ## 1.0.0-beta.43
 
 ### Minor Changes
