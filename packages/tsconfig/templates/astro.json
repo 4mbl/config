@@ -6,8 +6,7 @@
     "rootDir": "${configDir}",
     "lib": [
       "esnext",
-      "dom",
-      "dom.iterable"
+      "dom"
     ],
     "target": "ESNext",
     "module": "ESNext",
