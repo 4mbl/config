@@ -34,7 +34,7 @@
     "tsconfig"
   ],
   "scripts": {
-    "build": "rm -rf dist && mkdir dist && cp -r templates/* dist/ && node scripts/generate-exports.mjs"
+    "build": "rm -rf dist && mkdir dist && cp -r presets/* dist/ && node scripts/generate-exports.mjs"
   },
   "peerDependencies": {
     "@astrojs/ts-content-mapper": "^0.2.1",
