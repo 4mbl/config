@@ -121,10 +121,8 @@ Vite uses seperate `tsconfig` files for the application and the node environment
 
 ## Versioning
 
-As of version 4.0.0, the package migrated to a single template per type. The package version is now used to determine the template version. This simplifies both the maintenance and usage of the package.
+Release numbers use the `major.minor.patch` format. The [changelog](./CHANGELOG.md) groups changes into the same three categories.
 
-The package follows the following versioning scheme: `X.Y.Z`
-
-- `X` - Breaking changes to the base template.
-- `Y` - Breaking changes to individual, non-base templates. New templates may be introduced.
-- `Z` - Minor fixes to any template.
+- **Major** — Breaking changes to the base template.
+- **Minor** — New templates or breaking changes to individual templates other than the base.
+- **Patch** — Small fixes to any template. These releases are expected to have no downstream impact except where a fix makes a compiler check behave as originally intended.
