@@ -121,7 +121,7 @@ Vite uses seperate `tsconfig` files for the application and the node environment
 
 ## Versioning
 
-Release numbers use the `major.minor.patch` format.
+Release numbers use the `major.minor.patch` format. The [changelog](./CHANGELOG.md) groups changes into the same three categories.
 
 - **Major** — Breaking changes to the base template.
 - **Minor** — New templates or breaking changes to individual templates other than the base.
